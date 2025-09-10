@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Info Hunting Map📍 – 6 Checkpoints</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+  <style>
+    body {
+      margin: 0;
+      background-image: url("library 2.jpg");
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-color: #e4a411;
+      font-family: system-ui, Segoe UI, Roboto, Arial, sans-serif;
+      display: flex; justify-content: center; align-items: center;
+      min-height: 100vh;
+      padding: 10px;
+    }
+
+    .sheet {
+      width: 95vw;
+      max-width: 800px;
+      aspect-ratio: 210 / 148; /* maintain A5 ratio */
+      background: #434a6b;
+      border-radius: 14px;
+      box-shadow: 0 6px 24px rgba(0,0,0,.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .title {
+      text-align: center;
+      font-weight: 900;
+      font-size: clamp(30px, 9vw, 39px);
+      color: #ffffff;
+      padding: 10px;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .canvas {
+      position: absolute; inset: 15% 5% 5% 5%;
+      border-radius: 12px;
+      background-color: #ddc38b;
+    }
+
+    .cp {
+      position: absolute;
+      display: flex; flex-direction: column;
+      align-items: center; gap: 4px;
+      transform: translate(-50%, -50%);
+      cursor: pointer;
+    }
+
+    .cp .photo {
+      width: clamp(40px, 12vw, 80px);
+      height: clamp(40px, 12vw, 80px);
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px dashed #555;
+      transition: transform 0.3s ease;
+    }
+
+    .cp .photo img {
+      width: 100%; height: 100%;
+      object-fit: cover; border-radius: 50%;
+    }
+
+    .cp .photo.zoomed {
+      transform: scale(1.8);
+      z-index: 999;
+    }
+
+    .cp .label {
+      font-weight: 700;
+      font-size: clamp(10px, 2.5vw, 14px);
+      color: #000;
+      background: rgba(255,255,255,0.7);
+      padding: 2px 6px;
+      border-radius: 6px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .start, .end {
+      position: absolute;
+      font-weight: 800;
+      font-size: clamp(10px, 3vw, 16px);
+      padding: 3px 6px;
+      background: rgba(255,255,255,.7);
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+    }
+    .start { left: 5%; top: 13%; color: #dc2626; }
+    .end   { left: 1%; top: 83%; transform: translateY(-100%); color: #16a34a; }
+  </style>
+</head>
+<body>
+  <!-- Muzik Latar -->
+  <audio autoplay loop>
+    <source src="mixkit-games-worldbeat-466.mp3" type="audio/mpeg">
+    Browser anda tidak menyokong audio.
+  </audio>
+
+  <div class="sheet">
+    <div class="title">INFO HUNTING MAP</div>
+
+    <div class="canvas">
+      <!-- Jalan -->
+      <svg viewBox="0 0 1000 600" width="100%" height="100%" preserveAspectRatio="none" style="position:absolute; inset:0;">
+        <path d="M60,90 C200,160 330,30 460,120 S720,250 900,300 680,480 520,520 300,520 140,480"
+              fill="none" stroke="#444" stroke-width="50" stroke-linecap="round"/>
+        <path d="M60,90 C200,160 330,30 460,120 S720,250 900,300 680,480 520,520 300,520 140,480"
+              fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-dasharray="100 100" />
+      </svg>
+
+      <div class="start">START 🚩</div>
+
+      <!-- Checkpoints -->
+      <div class="cp" style="top:15%; left:29%;">
+        <div class="photo"><img src="khat.jfif" alt="Checkpoint 1"></div>
+        <div class="label" style="background:#ef4444;">Khat</div>
+      </div>
+
+      <div class="cp" style="top:26%; left:55%;">
+        <div class="photo"><img src="Search & ring.jpg" alt="Checkpoint 2"></div>
+        <div class="label" style="background:#f59e0b;">Search & Ring</div>
+      </div>
+
+      <div class="cp" style="top:45%; left:80%;">
+        <div class="photo"><img src="juggle and jump.jfif" alt="Checkpoint 3"></div>
+        <div class="label" style="background:#22c55e;">Juggle & Jump</div>
+      </div>
+
+      <div class="cp" style="top:77%; left:77%;">
+        <div class="photo"><img src="Guess it right.jfif" alt="Checkpoint 4"></div>
+        <div class="label" style="background:#06b6d4;">Guess it Right</div>
+      </div>
+
+      <div class="cp" style="top:82%; left:52%;">
+        <div class="photo"><img src="quizziz.jfif" alt="Checkpoint 5"></div>
+        <div class="label" style="background:#ffe600; color:#000;">Quizziz</div>
+      </div>
+
+      <div class="cp" style="top:82%; left:28%;">
+        <div class="photo"><img src="mind chase.jpg" alt="Checkpoint 6"></div>
+        <div class="label" style="background:#e648ec;">Mind Chase</div>
+      </div>
+
+      <div class="end">FINISH 🎁</div>
+    </div>
+  </div>
+
+  <script>
+    // Zoom in/out bila klik
+    document.querySelectorAll(".cp .photo").forEach(photo => {
+      photo.addEventListener("click", () => {
+        photo.classList.toggle("zoomed");
+      });
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
